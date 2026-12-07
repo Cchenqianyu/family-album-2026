@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
 <style>
     :root {
-        --主色: #f3e2c0;
-        --背景1: #241a12;
-        --背景2: #0c0705;
+        --主色: #dfe9ff;
+        --背景1: #0a0a18;
+        --背景2: #000000;
         --纸色: #fff7f0;
     }
 
@@ -65,8 +65,8 @@
     #照片层.显示 { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
     #照片框 {
         padding: clamp(8px, 2vw, 12px); border-radius: 10px;
-        background: linear-gradient(150deg, #f3e2c0, #d9a85f 45%, #8a5a2b);
-        box-shadow: 0 0 70px rgba(217,168,95,.38), 0 18px 60px rgba(0,0,0,.65);
+        background: linear-gradient(150deg, #ffffff, #ffd5ec 45%, #a9d9ff);
+        box-shadow: 0 0 70px rgba(255,180,225,.42), 0 18px 60px rgba(0,0,0,.65);
     }
     #展示照片 {
         display: block; max-width: 82vw; max-height: 62vh;
@@ -91,7 +91,7 @@
         cursor: pointer; transition: all .2s ease; outline: none; white-space: nowrap;
     }
     .按钮:active { transform: scale(.96); background: rgba(255,255,255,.18); }
-    .按钮.激活 { background: rgba(217,168,95,.24); border-color: rgba(232,192,122,.6); color: #ffe9bd; }
+    .按钮.激活 { background: rgba(255,180,225,.22); border-color: rgba(255,200,230,.6); color: #ffe3f2; }
 
     #提示条 {
         position: fixed; left: 50%; top: 128px; transform: translateX(-50%);
@@ -106,7 +106,7 @@
         position: fixed; inset: 0; z-index: 20;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 20px; padding: 24px; text-align: center;
-        background: radial-gradient(circle at 50% 45%, rgba(28,18,12,.82), rgba(8,5,3,.96) 72%);
+        background: radial-gradient(circle at 50% 45%, rgba(16,16,34,.82), rgba(0,0,0,.96) 72%);
         backdrop-filter: blur(3px); transition: opacity .8s ease;
     }
     #启动层.隐藏 { opacity: 0; pointer-events: none; }
@@ -117,9 +117,9 @@
     #启动副标题 { font-size: clamp(13px, 3.4vw, 16px); letter-spacing: 4px; color: rgba(255,255,255,.65); }
     #按钮开始 {
         margin-top: 8px; padding: 15px 44px; font-size: 16px; letter-spacing: 3px; font-family: inherit;
-        color: #3a2812; border: none; border-radius: 40px;
-        background: linear-gradient(140deg, #f3e2c0, #d9a85f 48%, #8a5a2b);
-        box-shadow: 0 0 40px rgba(217,168,95,.38); cursor: pointer; transition: transform .2s, box-shadow .2s;
+        color: #241b3a; border: none; border-radius: 40px;
+        background: linear-gradient(140deg, #ffffff, #ffd6ed 48%, #a9ddff);
+        box-shadow: 0 0 40px rgba(255,180,225,.38); cursor: pointer; transition: transform .2s, box-shadow .2s;
     }
     #按钮开始:active { transform: scale(.97); }
     #启动说明 { font-size: 12px; line-height: 2; color: rgba(255,255,255,.45); }
@@ -140,16 +140,16 @@
     }
     #信件层.显示 .信纸 { transform: translateY(0) scale(1); }
     .信-header {
-        font-family: "Ma Shan Zheng", "KaiTi", "STKaiti", cursive; font-size: 23px; letter-spacing: 2px; color: #a8623a;
+        font-family: "Ma Shan Zheng", "KaiTi", "STKaiti", cursive; font-size: 23px; letter-spacing: 2px; color: #b4557f;
         margin-bottom: 18px; text-align: center;
     }
     .信-body { font-family: "Ma Shan Zheng", "KaiTi", "STKaiti", cursive; font-size: clamp(16.5px, 4.2vw, 18.5px); line-height: 2.05; letter-spacing: 1px; }
     .信-body p { margin-bottom: 14px; }
-    .信-sign { text-align: right; margin-top: 22px; font-family: "Ma Shan Zheng", "KaiTi", "STKaiti", cursive; font-size: 19px; color: #a8623a; }
+    .信-sign { text-align: right; margin-top: 22px; font-family: "Ma Shan Zheng", "KaiTi", "STKaiti", cursive; font-size: 19px; color: #b4557f; }
     #按钮看完 {
         display: block; margin: 26px auto 0; padding: 13px 30px; font-size: 15px; letter-spacing: 2px;
-        font-family: inherit; color: #3a2812; border: none; border-radius: 30px; cursor: pointer;
-        background: linear-gradient(140deg, #f3e2c0, #d9a85f); box-shadow: 0 10px 30px rgba(217,168,95,.3);
+        font-family: inherit; color: #fff; border: none; border-radius: 30px; cursor: pointer;
+        background: linear-gradient(140deg, #ff8dcb, #a98bff); box-shadow: 0 10px 30px rgba(255,140,200,.35);
     }
     #按钮看完:active { transform: scale(.97); }
 
@@ -287,39 +287,39 @@ const 状态 = {
 
 const 主题清单 = [
     {
-        名称: '圣诞暖金',
-        背景1: '#0e1722', 背景2: '#05080c', 主色: '#f3e2c0',
-        树底: '#3a6b42', 树中: '#eeb45a', 树顶: '#ffefd2', 高光: '#ffe6b0',
-        灯带色: ['#ffd98a', '#fff0c9', '#f6b96a', '#c94f4f', '#ffc98f', '#fff7e6'],
+        名称: '暖金梦幻',
+        背景1: '#251638', 背景2: '#070411', 主色: '#ffe9b8',
+        树底: '#a86a2c', 树中: '#eeb45a', 树顶: '#ffefd2', 高光: '#ffe6b0',
+        灯带色: ['#ffd98a', '#fff0c9', '#f6b96a', '#ffe6b0', '#ffc98f', '#fff7e6'],
         星星: '#fff3cf', 地面: '#eeb05e'
     },
     {
-        名称: '墨绿相簿',
-        背景1: '#0e1a14', 背景2: '#050a07', 主色: '#e9e6cf',
-        树底: '#4a6b3f', 树中: '#b9a05e', 树顶: '#f3ecd2', 高光: '#f0e6c2',
-        灯带色: ['#c9b878', '#eef0d8', '#8fa86a', '#e6d89a', '#b0a868', '#f4f0dc'],
-        星星: '#f2ecd4', 地面: '#b9a05e'
+        名称: '蓝白淡粉',
+        背景1: '#010107', 背景2: '#000000', 主色: '#fff4fc',
+        树底: '#182c78', 树中: '#3157b8', 树顶: '#b968ae', 高光: '#8fdcff',
+        灯带色: ['#ff8dcb', '#55d6ff', '#fff0f8', '#ff5dad', '#159cff', '#f5b4dd'],
+        星星: '#fff8fd', 地面: '#ff69bb'
     },
     {
-        名称: '暖棕胶片',
-        背景1: '#1c120c', 背景2: '#080503', 主色: '#f0d9b8',
-        树底: '#7c4a26', 树中: '#c98d4e', 树顶: '#ffe9cf', 高光: '#ffdcae',
-        灯带色: ['#c98d4e', '#ffe0b8', '#a86a38', '#f0bc7e', '#bd7e46', '#ffedcf'],
-        星星: '#ffeccf', 地面: '#c98d4e'
+        名称: '经典金红',
+        背景1: '#120708', 背景2: '#000000', 主色: '#ffcc66',
+        树底: '#ff9a3c', 树中: '#ffd98a', 树顶: '#fff8e0', 高光: '#ffffff',
+        灯带色: ['#ff5a3c', '#ffcf5e', '#ff7a3c', '#ffe9a8', '#ff4f6a', '#ffb84d'],
+        星星: '#fff2c0', 地面: '#ffa94d'
     },
     {
-        名称: '暮金晚霞',
-        背景1: '#1c1318', 背景2: '#080507', 主色: '#f2d8d2',
-        树底: '#8a5548', 树中: '#c98a6a', 树顶: '#ffe8dc', 高光: '#ffd6c4',
-        灯带色: ['#d99a7a', '#ffe6da', '#b87058', '#f0b096', '#c98068', '#fff0e6'],
-        星星: '#ffe9dc', 地面: '#c98a6a'
+        名称: '粉嫩少女',
+        背景1: '#1a0616', 背景2: '#000000', 主色: '#ffb3d9',
+        树底: '#ff77b8', 树中: '#ffc4e2', 树顶: '#fff4fb', 高光: '#ffffff',
+        灯带色: ['#ff9ecf', '#c79bff', '#ffbfe4', '#ff77ad', '#e6b3ff', '#ffd1ec'],
+        星星: '#ffe1f1', 地面: '#ffa8d2'
     },
     {
-        名称: '象牙旧照',
-        背景1: '#171512', 背景2: '#060504', 主色: '#ece5d6',
-        树底: '#6f6250', 树中: '#b8a888', 树顶: '#f5ecd9', 高光: '#eee2c8',
-        灯带色: ['#b8a888', '#f2ead8', '#8f8068', '#d9cba8', '#a89878', '#f6f0e2'],
-        星星: '#f3ecdc', 地面: '#b8a888'
+        名称: '冰蓝极光',
+        背景1: '#04101c', 背景2: '#000000', 主色: '#8fe8ff',
+        树底: '#4fb8ff', 树中: '#a8f0ff', 树顶: '#f0ffff', 高光: '#ffffff',
+        灯带色: ['#58ffd8', '#7fb6ff', '#9fe8ff', '#b79aff', '#d8ffff', '#66e0ff'],
+        星星: '#dffaff', 地面: '#7fd8ff'
     }
 ];
 
